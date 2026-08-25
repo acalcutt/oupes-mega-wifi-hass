@@ -4,7 +4,7 @@ Custom Home Assistant integration for **OUPES Mega** power stations over
 **WiFi** — fully local, no cloud dependency required.
 
 > The **BLE** integration lives in its own repository:
-> [acalcutt/oupes-mega-hass](https://github.com/acalcutt/oupes-mega-hass).
+> [acalcutt/oupes-mega-ble-hass](https://github.com/acalcutt/oupes-mega-ble-hass).
 > HACS requires one integration per repository, so the two halves of this
 > project were split. The BLE and WiFi integrations can run side by side —
 > they use independent communication channels and create separate device and
@@ -55,7 +55,7 @@ NAT rule table.
 
 > **Optional:** onboarding a device that has never been on WiFi needs a
 > Bluetooth handoff to send it credentials. Install the
-> [BLE integration](https://github.com/acalcutt/oupes-mega-hass) alongside this
+> [BLE integration](https://github.com/acalcutt/oupes-mega-ble-hass) alongside this
 > one and the config flow will use it automatically; without it, the pairing
 > steps are skipped and you provision the device with the Cleanergy app instead.
 
@@ -66,7 +66,7 @@ NAT rule table.
 | Scenario | Install |
 |----------|---------|
 | Device too far for BLE, or you want push telemetry | this integration |
-| Simple local-only setup, device within BLE range | [oupes-mega-hass](https://github.com/acalcutt/oupes-mega-hass) |
+| Simple local-only setup, device within BLE range | [oupes-mega-ble-hass](https://github.com/acalcutt/oupes-mega-ble-hass) |
 | Want both channels for redundancy | both |
 
 **WiFi requires network-level redirection.** The device firmware hardcodes the
