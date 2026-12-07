@@ -1,10 +1,10 @@
-# OUPES Mega WiFi — Home Assistant Custom Integration
+# OUPES Power Station WiFi — Home Assistant Custom Integration
 
 A Home Assistant custom integration that replaces the OUPES/Cleanergy cloud backend entirely. It acts as a local TCP broker for the device, intercepts REST API calls from the mobile app, and exposes full device telemetry as HA entities in real time.
 
 **This is a combined integration** — the proxy server, HTTP interceptor, SiBo stub, and HA entity clients are all contained in a single custom component. No companion integration required.
 
-> **Device settings over WiFi**: Silent Mode, Breath Light, Fast Charge, Screen Timeout, and standby timeouts are writable via this integration, but the device firmware **never echoes setting values back** over WiFi. Saved values are persisted in the HA state database and restored on restart. For full bidirectional setting state visibility, use the companion [`oupes_mega_ble`](https://github.com/acalcutt/oupes-mega-hass) integration.
+> **Device settings over WiFi**: Silent Mode, Breath Light, Fast Charge, Screen Timeout, and standby timeouts are writable via this integration, but the device firmware **never echoes setting values back** over WiFi. Saved values are persisted in the HA state database and restored on restart. For full bidirectional setting state visibility, use the companion [`oupes_mega_ble`](https://github.com/acalcutt/oupes-mega-ble-hass) integration.
 
 ---
 
@@ -131,7 +131,7 @@ Use this if you want the stub to return real JSON responses. In practice, Option
 
 1. Copy the `oupes_mega_wifi` folder to `<config>/custom_components/`.
 2. Restart Home Assistant.
-3. Go to **Settings → Devices & Services → Add Integration** and search for **OUPES Mega WiFi**.
+3. Go to **Settings → Devices & Services → Add Integration** and search for **OUPES Power Station WiFi**.
 
 ---
 
@@ -254,8 +254,8 @@ When a device calls `POST /api/device/bind`, the HTTP server extracts `device_pr
 | Sensor | Attribute | Unit | Notes |
 |--------|-----------|------|-------|
 | Battery Charge | 3 | % | |
-| Total Output Power | 4 | W | |
-| AC Output Power | 5 | W | |
+| Total Output Power | 4 | W | Everything leaving the station. On the Mega 1 that is AC + 12 V + USB-C + USB-A (measured on two units over Bluetooth); on the Guardian it is AC only |
+| AC Output Power | 5 | W | Load on the AC outlets: the figure the Cleanergy app shows as AC |
 | DC 12V Output Power | 6 | W | Label varies by model (see below) |
 | USB-C Output Power | 7 | W | |
 | USB-A Output Power | 8 | W | |
@@ -337,12 +337,18 @@ Entity names and icons vary based on the device's product ID, which is detected 
 | `pba1j6` | Exodus 1500 | `exodus` |
 | `IDaSL8` | Exodus 2400 | `exodus` |
 | `oB6OKs` | Guardian 6000 | `guardian` |
-| `LtQmdj` | HP2500 | `guardian` |
+| `LtQmdj` | Mega 2 Pro (the app's HP2500) | `guardian` |
 | `95haDY` | D5 V2 | `guardian` |
+| `Zr1sys` | D5 V2 Pro | `guardian` |
 | `zcWgyE` | LP350 | `lp` |
 | `fckIgv` | LP700 | `lp` |
 | `uAsyax` | UPS 1200 | `ups` |
 | `QWlryl` | UPS 1800 | `ups` |
+| `ZQMTK5` | UPS 800 | `ups` |
+| `xLtGhT`, `6DTHtk`, `xieIXN`, `mix0yI`, `MM6KoE` | S2 V2, S1 V2, S3 V2, S2 V2 Lite, S3 V2 Lite | `other` |
+| `5cY3Mf` | DC 800 | `other` |
+| `ZlD25j` | PB300 | `portable` |
+| `l3UwNs`, `n7xO5X`, `FpDHkX`, `TmkCKn` | IPS, 3-in-1, 3-in-1 Simple, HUB | `other` |
 
 The series key drives entity name variants. For example, bit-2 of attr 1:
 

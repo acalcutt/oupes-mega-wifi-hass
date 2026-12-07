@@ -1,10 +1,10 @@
-# OUPES Mega WiFi — Home Assistant Integration
+# OUPES Power Station WiFi — Home Assistant Integration
 
 Custom Home Assistant integration for **OUPES Mega** power stations over
 **WiFi** — fully local, no cloud dependency required.
 
 > The **BLE** integration lives in its own repository:
-> [acalcutt/oupes-mega-hass](https://github.com/acalcutt/oupes-mega-hass).
+> [acalcutt/oupes-mega-ble-hass](https://github.com/acalcutt/oupes-mega-ble-hass).
 > HACS requires one integration per repository, so the two halves of this
 > project were split. The BLE and WiFi integrations can run side by side —
 > they use independent communication channels and create separate device and
@@ -36,7 +36,7 @@ OUPES cloud broker, serves it locally, and exposes WiFi telemetry as HA entities
 1. Open **HACS → Integrations**.
 2. Open the three-dot menu and select **Custom repositories**.
 3. Enter `https://github.com/acalcutt/oupes-mega-wifi-hass`.
-4. Select **Integration**, click **Add**, and install **OUPES Mega WiFi**.
+4. Select **Integration**, click **Add**, and install **OUPES Power Station WiFi**.
 5. Restart Home Assistant.
 
 ### Manual
@@ -46,7 +46,7 @@ OUPES cloud broker, serves it locally, and exposes WiFi telemetry as HA entities
 
 ## Quick Start
 
-1. Add the **OUPES Mega WiFi** integration — configure ports.
+1. Add the **OUPES Power Station WiFi** integration — configure ports.
 2. Set up NAT rules on your firewall/router to redirect `47.252.10.9:8896` → HA.
 3. Log in to discover devices.
 
@@ -55,7 +55,7 @@ NAT rule table.
 
 > **Optional:** onboarding a device that has never been on WiFi needs a
 > Bluetooth handoff to send it credentials. Install the
-> [BLE integration](https://github.com/acalcutt/oupes-mega-hass) alongside this
+> [BLE integration](https://github.com/acalcutt/oupes-mega-ble-hass) alongside this
 > one and the config flow will use it automatically; without it, the pairing
 > steps are skipped and you provision the device with the Cleanergy app instead.
 
@@ -66,7 +66,7 @@ NAT rule table.
 | Scenario | Install |
 |----------|---------|
 | Device too far for BLE, or you want push telemetry | this integration |
-| Simple local-only setup, device within BLE range | [oupes-mega-hass](https://github.com/acalcutt/oupes-mega-hass) |
+| Simple local-only setup, device within BLE range | [oupes-mega-ble-hass](https://github.com/acalcutt/oupes-mega-ble-hass) |
 | Want both channels for redundancy | both |
 
 **WiFi requires network-level redirection.** The device firmware hardcodes the
@@ -86,8 +86,8 @@ configuration — just a USB Bluetooth adapter (or an ESPHome BLE proxy).
 |--------|--------|
 | **Mega** | Mega 1, Mega 2, Mega 3, Mega 5 |
 | **Exodus** | Exodus 1200, Exodus 1500, Exodus 2400, S024 Lite, S1 Lite |
-| **Guardian** | Guardian 6000, HP2500, D5 V2 |
-| **Other** | S2 V2, DC 800, LP350, LP700, PB300, UPS 1200, UPS 1800 |
+| **Guardian** | Guardian 6000, Mega 2 Pro, D5 V2, D5 V2 Pro |
+| **Other** | S1/S2/S3 V2 and Lites, DC 800, LP350, LP700, PB300, UPS 800, UPS 1200, UPS 1800 |
 
 Model-specific features (settings, entity names) are applied automatically
 based on the product ID.

@@ -1,5 +1,6 @@
 {
-  "name": "OUPES Mega WiFi",
+  "name": "OUPES Power Station WiFi",
   "content_in_root": false,
+  "render_readme": true,
   "homeassistant": "2025.3.0"
 }

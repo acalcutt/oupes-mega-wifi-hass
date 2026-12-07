@@ -28,6 +28,7 @@ from .const import (
     DOMAIN,
     EXT_BATTERY_ATTRS,
 )
+from .telemetry import signed_value, valid_pack_slot
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -332,10 +333,12 @@ class OUPESWiFiCoordinator(DataUpdateCoordinator[OUPESData]):
             except (ValueError, TypeError):
                 continue
 
+            val = signed_value(attr, val)
+
             if attr == 101:
-                self._current_slot = val
-                if val not in self._ext_batteries:
-                    self._ext_batteries[val] = {}
+                # only a real slot (1-8); its entities appear once a pack value arrives for it
+                if valid_pack_slot(val):
+                    self._current_slot = val
                 continue
 
             if attr in EXT_BATTERY_ATTRS:

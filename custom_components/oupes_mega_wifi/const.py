@@ -75,7 +75,7 @@ MODEL_CATALOG: dict[str, tuple[str, str]] = {
     "gF7XRS": ("S024 Lite",     "exodus"),
     "H99Evi": ("S1 Lite",       "exodus"),
     "oB6OKs": ("Guardian 6000", "guardian"),
-    "LtQmdj": ("HP2500",        "guardian"),
+    "LtQmdj": ("Mega 2 Pro",    "guardian"),
     "95haDY": ("D5 V2",         "guardian"),
     "xLtGhT": ("S2 V2",         "other"),
     "5cY3Mf": ("DC 800",        "other"),
@@ -84,6 +84,19 @@ MODEL_CATALOG: dict[str, tuple[str, str]] = {
     "ZlD25j": ("PB300",         "portable"),
     "uAsyax": ("UPS 1200",      "ups"),
     "QWlryl": ("UPS 1800",      "ups"),
+    # From AppParams.java in Cleanergy 1.7.2, as in oupes-mega-ble-hass: D5 V2 Pro speaks the
+    # guardian protocol like the D5 V2; the S-series V2 boards follow S2 V2 ("other"); 3-in-1 /
+    # IPS / HUB aren't power stations, so "other" gives them the safe minimal settings.
+    "ZQMTK5": ("UPS 800",       "ups"),
+    "6DTHtk": ("S1 V2",         "other"),
+    "xieIXN": ("S3 V2",         "other"),
+    "mix0yI": ("S2 V2 Lite",    "other"),
+    "MM6KoE": ("S3 V2 Lite",    "other"),
+    "Zr1sys": ("D5 V2 Pro",     "guardian"),
+    "l3UwNs": ("IPS",           "other"),
+    "n7xO5X": ("3-in-1",        "other"),
+    "FpDHkX": ("3-in-1 Simple", "other"),
+    "TmkCKn": ("HUB",           "other"),
 }
 
 
