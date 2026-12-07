@@ -25,6 +25,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, model_name_from_product_id, series_from_product_id
 from .coordinator import OUPESWiFiCoordinator
+from .telemetry import reporting_pack_count, sane_expansion_count
 
 
 def _device_info(coordinator: OUPESWiFiCoordinator) -> DeviceInfo:
@@ -256,6 +257,12 @@ class OUPESWiFiSensor(
             )
         else:
             raw = self.coordinator.data.get("attrs", {}).get(lookup)
+        if desc.key == "expansion_battery_count":
+            # dpid 51 only when it's a possible count; otherwise count the packs that reported
+            count = sane_expansion_count(raw)
+            if count is None:
+                count = reporting_pack_count(self.coordinator.data.get("ext_batteries"))
+            return count
         if raw is None:
             return None
         return desc.value_fn(raw) if desc.value_fn is not None else raw

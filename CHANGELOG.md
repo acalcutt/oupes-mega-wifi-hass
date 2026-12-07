@@ -12,6 +12,11 @@
 ### 🐞 Bug fixes
 - **The setup and reconfigure forms show all their labels:** the English translation had fallen behind,
   so the runtime limit field and the reconfigure-WiFi step had no text, and the WiFi fields still said optional.
+- **Expansion packs, as fixed in the Bluetooth integration:** no phantom **External Battery 0**
+  (dpid 101 = 0 arrives before any pack answers), a pack's entities appear only once that pack reports,
+  and **Expansion Battery Count** ignores impossible values (a Guardian sent 167,772,160) and counts the
+  packs that reported instead.
+- **Grid Input Power can read negative** while exporting in EPS mode, instead of about 4.29 billion W.
 - _...Add new stuff here..._
 
 ## 0.1.0
