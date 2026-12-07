@@ -2,6 +2,11 @@
 
 ## master
 ### ✨ Features and improvements
+- **One name:** HACS and Home Assistant both say **OUPES Power Station WiFi**, matching the Bluetooth
+  integration's **OUPES Power Station BLE**.
+- **Model names from the Bluetooth integration:** `LtQmdj` is the **Mega 2 Pro** (the app's HP2500), and ten
+  more product ids read from the Cleanergy app are known (UPS 800, D5 V2 Pro, S1/S3 V2 and the Lites, IPS,
+  3-in-1, HUB). The README says what Total Output Power (4) and AC Output Power (5) mean on each family.
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
