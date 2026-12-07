@@ -5,6 +5,8 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
+- **The setup and reconfigure forms show all their labels:** the English translation had fallen behind,
+  so the runtime limit field and the reconfigure-WiFi step had no text, and the WiFi fields still said optional.
 - _...Add new stuff here..._
 
 ## 0.1.0
