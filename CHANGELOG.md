@@ -2,12 +2,19 @@
 
 ## master
 ### ✨ Features and improvements
+- _...Add new stuff here..._
+
+### 🐞 Bug fixes
+- _...Add new stuff here..._
+
+## 0.2.0 - 2026-12-07
+
+### ✨ Features and improvements
 - **One name:** HACS and Home Assistant both say **OUPES Power Station WiFi**, matching the Bluetooth
   integration's **OUPES Power Station BLE**.
 - **Model names from the Bluetooth integration:** `LtQmdj` is the **Mega 2 Pro** (the app's HP2500), and ten
   more product ids read from the Cleanergy app are known (UPS 800, D5 V2 Pro, S1/S3 V2 and the Lites, IPS,
   3-in-1, HUB). The README says what Total Output Power (4) and AC Output Power (5) mean on each family.
-- _...Add new stuff here..._
 
 ### 🐞 Bug fixes
 - **The setup and reconfigure forms show all their labels:** the English translation had fallen behind,
@@ -17,7 +24,6 @@
   and **Expansion Battery Count** ignores impossible values (a Guardian sent 167,772,160) and counts the
   packs that reported instead.
 - **Grid Input Power can read negative** while exporting in EPS mode, instead of about 4.29 billion W.
-- _...Add new stuff here..._
 
 ## 0.1.0
 The first tagged release: the WiFi half of the OUPES Mega integration, in its own repository so HACS can install it.
