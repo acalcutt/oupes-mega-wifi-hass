@@ -1,6 +1,9 @@
 name: Validate
 
 on:
+  # push too: with only pull_request, a branch merged without a PR is never validated
+  push:
+    branches: [main]
   pull_request:
   schedule:
     - cron: "0 0 * * *"
